@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON — Extraordinary Properties</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0d0c0a;
+  --ink2:#1a1815;
+  --fog:#f2ede6;
+  --paper:#faf8f4;
+  --linen:#ece5d8;
+  --warm:#c8b89a;
+  --gold:#b8914a;
+  --gold2:#d4a853;
+  --gilt:#e8c97a;
+  --rust:#8b4513;
+  --stone:#6b6259;
+  --ease:cubic-bezier(0.76,0,0.24,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--fog);overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+#cur,#cur2{position:fixed;pointer-events:none;z-index:9999;border-radius:50%}
+#cur{width:6px;height:6px;background:var(--gilt);transform:translate(-50%,-50%)}
+#cur2{width:44px;height:44px;border:1px solid rgba(232,201,122,.45);transform:translate(-50%,-50%);transition:width .4s var(--ease),height .4s var(--ease),background .3s}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:1000;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:36px;transition:opacity .9s ease,visibility .9s}
+#loader.gone{opacity:0;visibility:hidden}
+.ld-logo{font-family:'Playfair Display',serif;font-size:52px;font-weight:300;letter-spacing:.4em;color:var(--fog);display:flex;overflow:hidden}
+.ld-logo span{display:inline-block;animation:lu .8s var(--ease) forwards;opacity:0}
+.ld-logo span:nth-child(1){animation-delay:.05s}.ld-logo span:nth-child(2){animation-delay:.12s}.ld-logo span:nth-child(3){animation-delay:.19s}.ld-logo span:nth-child(4){animation-delay:.26s}.ld-logo span:nth-child(5){animation-delay:.33s}.ld-logo span:nth-child(6){animation-delay:.4s}
+@keyframes lu{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
+.ld-bar{width:220px;height:1px;background:rgba(255,255,255,.08)}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gilt));width:0;animation:lf 1.8s ease forwards .5s}
+@keyframes lf{to{width:100%}}
+.ld-sub{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:rgba(242,237,230,.3);animation:lu .8s var(--ease) forwards .9s;opacity:0}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:34px 60px;display:flex;align-items:center;justify-content:space-between;transition:padding .5s var(--ease),background .5s,border .5s}
+nav.s{padding:18px 60px;background:rgba(13,12,10,.92);backdrop-filter:blur(24px);border-bottom:1px solid rgba(184,145,74,.1)}
+.n-logo{font-family:'Playfair Display',serif;font-size:21px;font-weight:300;letter-spacing:.5em;color:var(--fog);text-decoration:none}
+.n-logo i{color:var(--gold2);font-style:normal}
+.n-links{display:flex;gap:44px}
+.n-links a{font-size:10px;font-weight:400;letter-spacing:.25em;text-transform:uppercase;color:rgba(242,237,230,.5);text-decoration:none;transition:color .3s;position:relative;cursor:none}
+.n-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:1px;background:var(--gold2);transition:width .4s var(--ease)}
+.n-links a:hover{color:var(--fog)}
+.n-links a:hover::after{width:100%}
+.n-right{display:flex;align-items:center;gap:26px}
+.n-tel{font-size:11px;letter-spacing:.1em;color:rgba(200,184,154,.7);text-decoration:none;transition:color .3s;cursor:none}
+.n-tel:hover{color:var(--gilt)}
+.n-btn{font-size:10px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;padding:11px 26px;border:1px solid rgba(184,145,74,.45);color:var(--gold2);text-decoration:none;transition:all .35s;cursor:none}
+.n-btn:hover{background:var(--gold2);color:var(--ink);border-color:var(--gold2)}
+
+/* HERO */
+.hero{height:100vh;position:relative;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero-l{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:0 68px 88px;background:var(--ink)}
+.hero-l::after{content:'';position:absolute;top:0;right:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(184,145,74,.3),transparent)}
+/* Geometric SVG bg */
+.hero-geo{position:absolute;inset:0;overflow:hidden;opacity:.06}
+.hero-geo svg{width:120%;height:120%;position:absolute;top:-10%;left:-10%}
+.h-eyebrow{display:flex;align-items:center;gap:18px;margin-bottom:30px;font-size:10px;font-weight:400;letter-spacing:.55em;text-transform:uppercase;color:var(--gold2)}
+.h-eyebrow::before{content:'';width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.h1{font-family:'Playfair Display',serif;font-size:clamp(50px,5.2vw,80px);font-weight:300;line-height:.93;color:var(--fog);margin-bottom:38px}
+.h1 em{display:block;font-style:italic;color:transparent;-webkit-text-stroke:1px var(--gold);letter-spacing:.03em}
+.h-desc{font-size:13px;font-weight:300;line-height:2;color:rgba(242,237,230,.42);max-width:360px;margin-bottom:54px}
+.h-acts{display:flex;align-items:center;gap:34px}
+.btn-g{display:inline-flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;padding:16px 36px;text-decoration:none;transition:all .4s var(--ease);cursor:none;position:relative;overflow:hidden}
+.btn-g::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold2),var(--gilt));opacity:0;transition:opacity .4s}
+.btn-g:hover::before{opacity:1}
+.btn-g:hover{transform:translateY(-3px);box-shadow:0 24px 64px rgba(184,145,74,.32)}
+.btn-g span{position:relative;z-index:1}
+.btn-watch{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,237,230,.5);text-decoration:none;transition:color .3s;cursor:none}
+.btn-watch:hover{color:var(--fog)}
+.w-circle{width:50px;height:50px;border-radius:50%;border:1px solid rgba(242,237,230,.18);display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .4s var(--ease)}
+.btn-watch:hover .w-circle{border-color:var(--gold2);background:rgba(184,145,74,.1);transform:scale(1.1)}
+.hero-r{position:relative;overflow:hidden}
+.hero-r img{width:100%;height:100%;object-fit:cover;filter:brightness(.68) saturate(.82) contrast(1.06);transition:transform 10s ease;transform:scale(1.08)}
+.hero-r:hover img{transform:scale(1.02)}
+.hero-r::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to right,var(--ink) 0%,transparent 30%),linear-gradient(to top,rgba(13,12,10,.65) 0%,transparent 55%)}
+.hero-badge{position:absolute;bottom:44px;right:44px;z-index:2;width:114px;height:114px;border-radius:50%;border:1px solid rgba(232,201,122,.25);background:rgba(13,12,10,.75);backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:rtspin 22s linear infinite}
+@keyframes rtspin{to{transform:rotate(360deg)}}
+.hb-inner{animation:rtunspin 22s linear infinite;display:flex;flex-direction:column;align-items:center;gap:4px}
+@keyframes rtunspin{to{transform:rotate(-360deg)}}
+.hb-n{font-family:'Playfair Display',serif;font-size:30px;font-weight:300;color:var(--gilt);line-height:1}
+.hb-t{font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--warm);text-align:center;line-height:1.5}
+.scroll-cue{position:absolute;bottom:44px;left:calc(50% - 2px);display:flex;flex-direction:column;align-items:center;gap:12px;font-size:8.5px;letter-spacing:.45em;text-transform:uppercase;color:rgba(107,98,89,.7);z-index:10}
+.scroll-cue-line{width:1px;height:64px;background:linear-gradient(to bottom,var(--gold),transparent);animation:sc 2.2s ease-in-out infinite}
+@keyframes sc{0%,100%{opacity:.4;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.15)}}
+
+/* TICKER */
+.ticker{height:54px;background:linear-gradient(90deg,var(--gold) 0%,var(--gold2) 100%);display:flex;align-items:center;overflow:hidden;position:relative}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2}
+.ticker::before{left:0;background:linear-gradient(to right,var(--gold),transparent)}
+.ticker::after{right:0;background:linear-gradient(to left,var(--gold2),transparent)}
+.ticker-t{display:flex;white-space:nowrap;animation:tick 30s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-i{display:inline-flex;align-items:center;gap:36px;font-size:10px;font-weight:500;letter-spacing:.4em;text-transform:uppercase;color:var(--ink);padding:0 40px}
+.tick-i::after{content:'◆';font-size:7px;opacity:.5}
+
+/* SECTIONS */
+section{padding:130px 60px}
+.eyebrow{font-size:9.5px;font-weight:500;letter-spacing:.55em;text-transform:uppercase;color:var(--gold2);margin-bottom:18px;display:flex;align-items:center;gap:16px}
+.eyebrow::before{content:'';width:30px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.h2{font-family:'Playfair Display',serif;font-size:clamp(36px,3.5vw,56px);font-weight:300;line-height:1.05;color:var(--fog)}
+.h2 em{font-style:italic;color:transparent;-webkit-text-stroke:1px var(--gold)}
+.dark .h2{color:var(--ink)}
+.dark .h2 em{-webkit-text-stroke:1px var(--rust)}
+.dark .eyebrow{color:var(--rust)}
+.dark .eyebrow::before{background:linear-gradient(90deg,transparent,var(--rust))}
+
+/* PROPERTIES */
+.props{background:var(--paper);padding:130px 0}
+.props-hd{display:flex;justify-content:space-between;align-items:flex-end;padding:0 60px;margin-bottom:60px}
+.see-all{font-size:10px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:var(--stone);text-decoration:none;display:flex;align-items:center;gap:14px;transition:all .3s;cursor:none}
+.sa-arr{width:38px;height:38px;border-radius:50%;border:1px solid rgba(107,98,89,.28);display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .4s var(--ease)}
+.see-all:hover{color:var(--ink)}
+.see-all:hover .sa-arr{background:var(--ink);color:var(--fog);border-color:var(--ink)}
+.p-scroll{display:flex;gap:2px;padding:0 60px;overflow-x:auto;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.p-scroll::-webkit-scrollbar{display:none}
+.p-scroll:active{cursor:grabbing}
+.pc{flex:0 0 400px;height:560px;position:relative;overflow:hidden;background:var(--ink);cursor:none}
+.pc.wide{flex:0 0 600px}
+.pc img{width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.78);transition:transform .9s var(--ease),filter .6s}
+.pc:hover img{transform:scale(1.08);filter:brightness(.48) saturate(.78)}
+.pc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,12,10,.96) 0%,transparent 55%);padding:32px;display:flex;flex-direction:column;justify-content:flex-end;transition:background .5s}
+.pc:hover .pc-ov{background:linear-gradient(to top,rgba(13,12,10,.99) 0%,rgba(13,12,10,.18) 100%)}
+.pc-tag{position:absolute;top:24px;left:24px;font-size:8px;font-weight:500;letter-spacing:.35em;text-transform:uppercase;padding:6px 14px}
+.t-new{background:var(--gold2);color:var(--ink)}.t-ex{border:1px solid var(--gilt);color:var(--gilt)}.t-pm{background:rgba(107,98,89,.5);backdrop-filter:blur(8px);color:var(--fog);border:1px solid rgba(255,255,255,.1)}
+.pc-arr{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.7);width:56px;height:56px;border-radius:50%;background:rgba(232,201,122,.12);border:1px solid var(--gilt);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--gilt);opacity:0;transition:all .4s var(--ease)}
+.pc:hover .pc-arr{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.pc-type{font-size:9px;font-weight:400;letter-spacing:.4em;text-transform:uppercase;color:var(--gold2);margin-bottom:10px}
+.pc-name{font-family:'Playfair Display',serif;font-size:24px;font-weight:400;line-height:1.15;color:var(--fog);margin-bottom:8px}
+.pc.wide .pc-name{font-size:28px}
+.pc-loc{font-size:11px;color:rgba(242,237,230,.42);letter-spacing:.05em;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.pc-loc::before{content:'';width:16px;height:1px;background:rgba(242,237,230,.22)}
+.pc-ft{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(255,255,255,.07);padding-top:20px}
+.pc-price{font-family:'Playfair Display',serif;font-size:22px;font-weight:300;color:var(--gilt)}
+.pc.wide .pc-price{font-size:26px}
+.pc-specs{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.pc-specs span{font-size:9.5px;color:rgba(242,237,230,.38);letter-spacing:.1em}
+.p-prog{display:flex;align-items:center;gap:20px;padding:44px 60px 0}
+.pp-bar{flex:1;height:1px;background:rgba(26,24,21,.1)}
+.pp-fill{height:1px;background:linear-gradient(90deg,var(--rust),var(--gold));width:0;transition:width .4s}
+.pp-btns{display:flex;gap:10px}
+.pp-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(107,98,89,.2);background:transparent;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--stone);cursor:none;transition:all .3s}
+.pp-btn:hover{background:var(--ink);color:var(--fog);border-color:var(--ink)}
+
+/* FULLBLEED */
+.fb{height:82vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.fb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.3) saturate(.7);transform:scale(1.06);transition:transform 14s ease}
+.fb:hover img{transform:scale(1)}
+.fb-ov{position:relative;z-index:2;text-align:center;padding:0 40px;max-width:940px}
+.fb-ey{font-size:9.5px;letter-spacing:.6em;text-transform:uppercase;color:var(--gold2);margin-bottom:30px;display:flex;align-items:center;justify-content:center;gap:22px}
+.fb-ey::before,.fb-ey::after{content:'';width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.fb-h{font-family:'Playfair Display',serif;font-size:clamp(46px,6vw,90px);font-weight:300;line-height:.93;color:var(--fog);margin-bottom:32px}
+.fb-h em{font-style:italic;color:var(--gilt)}
+.fb-p{font-size:13px;font-weight:300;line-height:2;color:rgba(242,237,230,.45);max-width:530px;margin:0 auto 50px}
+.fb-stats{display:flex;justify-content:center;gap:72px;border-top:1px solid rgba(232,201,122,.13);padding-top:44px;margin-top:44px}
+.fb-sn{font-family:'Playfair Display',serif;font-size:42px;font-weight:300;color:var(--gilt);line-height:1}
+.fb-sl{font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:rgba(242,237,230,.3);margin-top:8px}
+
+/* SPLIT */
+.split{background:var(--paper);display:grid;grid-template-columns:1fr 1fr;min-height:700px}
+.sp-img{position:relative;overflow:hidden}
+.sp-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(.84);transition:transform .9s var(--ease)}
+.split:hover .sp-img img{transform:scale(1.04)}
+.sp-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 65%,var(--paper))}
+.sp-con{padding:100px 76px;display:flex;flex-direction:column;justify-content:center}
+.sp-body{font-size:13px;font-weight:300;line-height:2;color:var(--stone);margin-bottom:44px}
+.sp-feats{display:flex;flex-direction:column;gap:20px;margin-bottom:52px}
+.sp-feat{display:flex;align-items:flex-start;gap:20px;padding-bottom:20px;border-bottom:1px solid rgba(200,184,154,.2)}
+.sp-feat:last-child{border-bottom:none;padding-bottom:0}
+.sf-ico{width:38px;height:38px;flex-shrink:0;border:1px solid rgba(139,69,19,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px;color:var(--rust)}
+.sf-tx h4{font-size:12px;font-weight:500;letter-spacing:.07em;color:var(--ink);margin-bottom:4px}
+.sf-tx p{font-size:11.5px;font-weight:300;color:var(--stone);line-height:1.75}
+
+/* PROCESS */
+.process{background:var(--ink2);padding:130px 60px}
+.proc-hd{text-align:center;margin-bottom:80px}
+.proc-hd .eyebrow{justify-content:center}
+.proc-hd .eyebrow::before{display:none}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.proc-i{padding:58px 42px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);transition:background .4s,transform .4s var(--ease);cursor:none;position:relative;overflow:hidden}
+.proc-i::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(184,145,74,.07),transparent);opacity:0;transition:opacity .4s}
+.proc-i:hover::before{opacity:1}
+.proc-i:hover{background:rgba(255,255,255,.04);transform:translateY(-6px)}
+.proc-n{font-family:'Playfair Display',serif;font-size:76px;font-weight:300;line-height:1;color:rgba(184,145,74,.08);margin-bottom:30px;transition:color .4s}
+.proc-i:hover .proc-n{color:rgba(184,145,74,.18)}
+.proc-t{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;color:var(--fog);margin-bottom:16px}
+.proc-b{font-size:12.5px;font-weight:300;line-height:1.9;color:rgba(242,237,230,.38)}
+
+/* TEAM */
+.team{background:var(--paper);padding:130px 60px}
+.team-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:72px}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.agent{position:relative;overflow:hidden;cursor:none;background:var(--linen)}
+.agent img{width:100%;height:420px;object-fit:cover;object-position:top;filter:grayscale(.25) brightness(.9);transition:all .7s var(--ease)}
+.agent:hover img{transform:scale(1.06);filter:grayscale(0) brightness(.82)}
+.ag-info{padding:28px 28px 34px;background:var(--linen);border-top:1px solid rgba(200,184,154,.3);transition:all .4s}
+.agent:hover .ag-info{background:var(--ink);border-top-color:rgba(184,145,74,.4)}
+.ag-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;color:var(--ink);margin-bottom:6px;transition:color .4s}
+.agent:hover .ag-name{color:var(--fog)}
+.ag-title{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-bottom:18px;transition:color .4s}
+.agent:hover .ag-title{color:var(--warm)}
+.ag-stats{display:flex;gap:26px}
+.ag-sn{font-family:'Playfair Display',serif;font-size:20px;font-weight:300;color:var(--gold);transition:color .4s}
+.agent:hover .ag-sn{color:var(--gilt)}
+.ag-sl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);margin-top:2px;transition:color .4s}
+.agent:hover .ag-sl{color:rgba(242,237,230,.38)}
+
+/* TESTIMONIALS */
+.testi{background:var(--ink);padding:130px 60px}
+.testi-hd{text-align:center;margin-bottom:80px}
+.testi-hd .eyebrow{justify-content:center}
+.testi-hd .eyebrow::before{display:none}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.tc{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);padding:52px 44px;transition:all .4s var(--ease);cursor:none;position:relative}
+.tc::before{content:'\201C';font-family:'Playfair Display',serif;font-size:120px;font-weight:300;color:var(--gold);opacity:.1;position:absolute;top:14px;left:26px;line-height:1}
+.tc:hover{background:rgba(255,255,255,.055);transform:translateY(-8px);border-color:rgba(184,145,74,.15)}
+.tc-stars{color:var(--gold2);font-size:12px;letter-spacing:3px;margin-bottom:26px}
+.tc-text{font-family:'Playfair Display',serif;font-size:17px;font-style:italic;font-weight:300;line-height:1.85;color:rgba(242,237,230,.78);margin-bottom:36px;position:relative}
+.tc-aut{display:flex;align-items:center;gap:16px}
+.tc-av{width:48px;height:48px;border-radius:50%;overflow:hidden;border:2px solid rgba(184,145,74,.28);flex-shrink:0}
+.tc-av img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15)}
+.tc-name{font-size:12px;font-weight:500;letter-spacing:.07em;color:var(--fog)}
+.tc-role{font-size:10px;font-weight:300;letter-spacing:.1em;color:var(--warm);margin-top:3px}
+
+/* CTA / SEARCH */
+.cta{background:var(--paper);padding:110px 60px;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(184,145,74,.06),transparent 70%);top:-250px;right:-150px}
+.cta-in{max-width:900px;margin:0 auto;text-align:center}
+.cta-in .h2{color:var(--ink);font-size:clamp(40px,4vw,62px);margin-bottom:14px}
+.cta-in .h2 em{-webkit-text-stroke:1px var(--rust)}
+.cta-sub{font-size:13px;font-weight:300;color:var(--stone);margin-bottom:52px;line-height:1.8}
+.s-form{background:var(--ink);display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:1px;border:1px solid rgba(184,145,74,.14);margin-bottom:22px}
+.sf{padding:22px 28px;background:rgba(18,16,14,.97);border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:300;color:var(--fog);cursor:none;letter-spacing:.04em;transition:background .3s}
+.sf::placeholder{color:rgba(242,237,230,.28)}
+.sf:focus{background:rgba(255,255,255,.05)}
+select.sf option{background:#1a1815}
+.s-btn{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;padding:22px 44px;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);cursor:none;transition:opacity .3s}
+.s-btn:hover{opacity:.82}
+.s-tags{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.stag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:7px 18px;border:1px solid rgba(107,98,89,.22);color:var(--stone);cursor:none;transition:all .3s;background:transparent}
+.stag:hover,.stag.on{border-color:var(--gold);color:var(--gold)}
+
+/* FOOTER */
+footer{background:var(--ink2);padding:90px 60px 44px}
+.ft{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.4fr;gap:64px;margin-bottom:72px}
+.f-logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:300;letter-spacing:.45em;color:var(--fog);text-decoration:none;display:block;margin-bottom:22px}
+.f-logo i{color:var(--gold2);font-style:normal}
+.f-desc{font-size:12px;font-weight:300;line-height:2;color:rgba(242,237,230,.28);max-width:260px;margin-bottom:32px}
+.f-soc{display:flex;gap:12px}
+.f-sc{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;font-size:12px;color:rgba(242,237,230,.38);text-decoration:none;transition:all .3s;cursor:none}
+.f-sc:hover{border-color:var(--gold2);color:var(--gold2);background:rgba(184,145,74,.1)}
+.f-col h5{font-size:9.5px;font-weight:500;letter-spacing:.45em;text-transform:uppercase;color:var(--gold2);margin-bottom:28px}
+.f-col a{display:block;font-size:12px;font-weight:300;color:rgba(242,237,230,.32);text-decoration:none;margin-bottom:14px;transition:color .3s;letter-spacing:.04em;cursor:none}
+.f-col a:hover{color:var(--fog)}
+.f-ct p{font-size:12px;font-weight:300;line-height:2;color:rgba(242,237,230,.32);margin-bottom:6px}
+.f-ct a{color:var(--warm)!important;font-size:13px!important;font-weight:400!important}
+.f-ct a:hover{color:var(--gilt)!important}
+.f-bot{border-top:1px solid rgba(255,255,255,.05);padding-top:32px;display:flex;justify-content:space-between;align-items:center}
+.f-copy{font-size:11px;font-weight:300;color:rgba(242,237,230,.16);letter-spacing:.07em}
+.f-links{display:flex;gap:32px}
+.f-links a{font-size:10px;font-weight:300;letter-spacing:.1em;color:rgba(242,237,230,.18);text-decoration:none;transition:color .3s;cursor:none}
+.f-links a:hover{color:rgba(242,237,230,.55)}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(38px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.r.d1{transition-delay:.1s}.r.d2{transition-delay:.2s}.r.d3{transition-delay:.3s}.r.d4{transition-delay:.4s}
+.rl{opacity:0;transform:translateX(-46px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rr{opacity:0;transform:translateX(46px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.r.on,.rl.on,.rr.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo"><span>M</span><span>A</span><span>I</span><span>S</span><span>O</span><span>N</span></div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+  <div class="ld-sub">Extraordinary Properties</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cur"></div><div id="cur2"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="n-logo">MA<i>I</i>SON</a>
+  <div class="n-links">
+    <a href="#properties">Properties</a>
+    <a href="#services">Services</a>
+    <a href="#team">Advisors</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="n-right">
+    <a href="tel:+12125550199" class="n-tel">+1 212 555 0199</a>
+    <a href="#contact" class="n-btn">Enquire Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-l">
+    <div class="hero-geo">
+      <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="520" cy="180" r="340" fill="none" stroke="rgba(184,145,74,1)" stroke-width="1"/>
+        <circle cx="520" cy="180" r="220" fill="none" stroke="rgba(184,145,74,1)" stroke-width=".6"/>
+        <circle cx="520" cy="180" r="100" fill="none" stroke="rgba(184,145,74,1)" stroke-width=".4"/>
+        <line x1="0" y1="180" x2="600" y2="180" stroke="rgba(184,145,74,1)" stroke-width=".5"/>
+        <line x1="520" y1="0" x2="520" y2="800" stroke="rgba(184,145,74,1)" stroke-width=".5"/>
+      </svg>
+    </div>
+    <p class="h-eyebrow">Est. 2001 · New York City</p>
+    <h1 class="h1">Where<br><em>Extraordinary</em><br>Lives Begin</h1>
+    <p class="h-desc">We represent the world's most remarkable residential properties — connecting visionary people with homes that transcend the ordinary.</p>
+    <div class="h-acts">
+      <a href="#properties" class="btn-g"><span>Explore Properties</span></a>
+      <a href="#about" class="btn-watch">
+        <div class="w-circle">▶</div>
+        Our Story
+      </a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1400&q=85" alt="Luxury Residence">
+    <div class="hero-badge">
+      <div class="hb-inner">
+        <div class="hb-n">1,200</div>
+        <div class="hb-t">Active<br>Listings</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="scroll-cue-line"></div>scroll</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-t">
+    <div class="tick-i">Manhattan</div><div class="tick-i">The Hamptons</div><div class="tick-i">Beverly Hills</div>
+    <div class="tick-i">Palm Beach</div><div class="tick-i">Aspen</div><div class="tick-i">Miami Beach</div>
+    <div class="tick-i">Greenwich</div><div class="tick-i">Montecito</div><div class="tick-i">London</div><div class="tick-i">Paris</div>
+    <div class="tick-i">Manhattan</div><div class="tick-i">The Hamptons</div><div class="tick-i">Beverly Hills</div>
+    <div class="tick-i">Palm Beach</div><div class="tick-i">Aspen</div><div class="tick-i">Miami Beach</div>
+    <div class="tick-i">Greenwich</div><div class="tick-i">Montecito</div><div class="tick-i">London</div><div class="tick-i">Paris</div>
+  </div>
+</div>
+
+<!-- PROPERTIES -->
+<div class="props r" id="properties">
+  <div class="props-hd dark">
+    <div>
+      <p class="eyebrow">Featured Listings</p>
+      <h2 class="h2" style="color:var(--ink)">Curated <em style="-webkit-text-stroke:1px var(--rust)">Properties</em></h2>
+    </div>
+    <a href="#" class="see-all">View All <div class="sa-arr">→</div></a>
+  </div>
+  <div class="p-scroll" id="ps">
+    <div class="pc wide">
+      <div class="pc-tag t-ex">Exclusive</div>
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80" alt="">
+      <div class="pc-arr">→</div>
+      <div class="pc-ov">
+        <p class="pc-type">Penthouse · Midtown Manhattan</p>
+        <h3 class="pc-name">One57 Sky Residence</h3>
+        <p class="pc-loc">Central Park South, New York City</p>
+        <div class="pc-ft">
+          <div class="pc-price">$18,500,000</div>
+          <div class="pc-specs"><span>6 BR · 7.5 BA</span><span>8,200 sq ft · Full-floor</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-tag t-new">New</div>
+      <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=700&q=80" alt="">
+      <div class="pc-arr">→</div>
+      <div class="pc-ov">
+        <p class="pc-type">Estate · Southampton</p>
+        <h3 class="pc-name">Dune Road Oceanfront</h3>
+        <p class="pc-loc">The Hamptons, New York</p>
+        <div class="pc-ft">
+          <div class="pc-price">$12,200,000</div>
+          <div class="pc-specs"><span>5 BR · 5 BA</span><span>7,800 sq ft</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pc">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=80" alt="">
+      <div class="pc-arr">→</div>
+      <div class="pc-ov">
+        <p class="pc-type">Chalet · Aspen</p>
+        <h3 class="pc-name">Snowmass Mountain Retreat</h3>
+        <p class="pc-loc">Aspen, Colorado</p>
+        <div class="pc-ft">
+          <div class="pc-price">$14,000,000</div>
+          <div class="pc-specs"><span>6 BR · 7 BA</span><span>9,400 sq ft</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-tag t-new">New</div>
+      <img src="https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=700&q=80" alt="">
+      <div class="pc-arr">→</div>
+      <div class="pc-ov">
+        <p class="pc-type">Villa · Miami Beach</p>
+        <h3 class="pc-name">Star Island Compound</h3>
+        <p class="pc-loc">Miami Beach, Florida</p>
+        <div class="pc-ft">
+          <div class="pc-price">$22,500,000</div>
+          <div class="pc-specs"><span>7 BR · 9 BA</span><span>12,000 sq ft</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-tag t-pm">Private</div>
+      <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=700&q=80" alt="">
+      <div class="pc-arr">→</div>
+      <div class="pc-ov">
+        <p class="pc-type">Townhouse · Upper East Side</p>
+        <h3 class="pc-name">Carnegie Hill Mansion</h3>
+        <p class="pc-loc">Fifth Avenue, New York City</p>
+        <div class="pc-ft">
+          <div class="pc-price">$9,800,000</div>
+          <div class="pc-specs"><span>5 BR · 6 BA</span><span>6,200 sq ft</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="p-prog">
+    <div class="pp-bar"><div class="pp-fill" id="pf"></div></div>
+    <div class="pp-btns">
+      <button class="pp-btn" id="pb-prev">←</button>
+      <button class="pp-btn" id="pb-next">→</button>
+    </div>
+  </div>
+</div>
+
+<!-- FULLBLEED -->
+<div class="fb r">
+  <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&q=80" alt="">
+  <div class="fb-ov">
+    <p class="fb-ey">Our Legacy</p>
+    <h2 class="fb-h">More Than <em>Property</em>.<br>A Life Elevated.</h2>
+    <p class="fb-p">We believe a home is the foundation of everything that matters. For over two decades, Maison has guided the world's most discerning individuals to residences that inspire, protect, and endure.</p>
+    <a href="#" class="btn-g" style="margin:0 auto;display:inline-flex"><span>Discover Our Story</span></a>
+    <div class="fb-stats">
+      <div><div class="fb-sn">$6.8B</div><div class="fb-sl">Transacted</div></div>
+      <div><div class="fb-sn">3,400+</div><div class="fb-sl">Homes Sold</div></div>
+      <div><div class="fb-sn">24</div><div class="fb-sl">Years Active</div></div>
+      <div><div class="fb-sn">99%</div><div class="fb-sl">Client Retention</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SPLIT -->
+<div class="split r" id="services">
+  <div class="sp-img">
+    <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=900&q=80" alt="">
+  </div>
+  <div class="sp-con dark">
+    <p class="eyebrow">What We Offer</p>
+    <h2 class="h2" style="color:var(--ink);margin-bottom:24px">Unrivalled <em style="-webkit-text-stroke:1px var(--rust)">Expertise</em></h2>
+    <p class="sp-body">From private acquisitions to portfolio management, our team provides a seamlessly integrated suite of services built around your unique vision and aspirations.</p>
+    <div class="sp-feats">
+      <div class="sp-feat"><div class="sf-ico">◈</div><div class="sf-tx"><h4>Private Acquisition</h4><p>Discreet access to off-market and pre-market properties before they reach the public domain.</p></div></div>
+      <div class="sp-feat"><div class="sf-ico">⬡</div><div class="sf-tx"><h4>Bespoke Marketing</h4><p>Strategic global campaigns crafted by our in-house creative team to achieve maximum value.</p></div></div>
+      <div class="sp-feat"><div class="sf-ico">◇</div><div class="sf-tx"><h4>Portfolio Advisory</h4><p>Long-term investment strategy and asset management for high-net-worth individuals.</p></div></div>
+    </div>
+    <a href="#" class="btn-g" style="display:inline-flex"><span>All Services</span></a>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<section class="process r" id="about">
+  <div class="proc-hd">
+    <p class="eyebrow">How We Work</p>
+    <h2 class="h2" style="margin-top:12px">Our <em>Process</em></h2>
+  </div>
+  <div class="proc-grid">
+    <div class="proc-i r d1"><div class="proc-n">01</div><h3 class="proc-t">Discovery</h3><p class="proc-b">We begin with a deep consultation to understand your vision, lifestyle, and long-term goals — going far beyond a simple property brief.</p></div>
+    <div class="proc-i r d2"><div class="proc-n">02</div><h3 class="proc-t">Curation</h3><p class="proc-b">Using our global network and market intelligence, we curate a selection that precisely aligns with your criteria, including private off-market gems.</p></div>
+    <div class="proc-i r d3"><div class="proc-n">03</div><h3 class="proc-t">Negotiation</h3><p class="proc-b">Our advisors leverage decades of transactional expertise to secure the most favorable terms on your behalf, with absolute discretion.</p></div>
+    <div class="proc-i r d4"><div class="proc-n">04</div><h3 class="proc-t">Legacy</h3><p class="proc-b">Our relationship doesn't end at closing. We provide ongoing advisory, property management referrals, and portfolio guidance for life.</p></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team r" id="team">
+  <div class="team-hd dark">
+    <div>
+      <p class="eyebrow" style="color:var(--rust)">Our People</p>
+      <h2 class="h2" style="color:var(--ink)">Meet the <em style="-webkit-text-stroke:1px var(--rust)">Advisors</em></h2>
+    </div>
+    <a href="#" class="see-all">Full Team <div class="sa-arr">→</div></a>
+  </div>
+  <div class="team-grid">
+    <div class="agent r d1"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80" alt=""><div class="ag-info"><div class="ag-name">James Whitfield</div><div class="ag-title">Senior Managing Director</div><div class="ag-stats"><div><div class="ag-sn">$1.2B</div><div class="ag-sl">Sold</div></div><div><div class="ag-sn">18yr</div><div class="ag-sl">Experience</div></div></div></div></div>
+    <div class="agent r d2"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80" alt=""><div class="ag-info"><div class="ag-name">Sophia Laurent</div><div class="ag-title">International Luxury Director</div><div class="ag-stats"><div><div class="ag-sn">$890M</div><div class="ag-sl">Sold</div></div><div><div class="ag-sn">14yr</div><div class="ag-sl">Experience</div></div></div></div></div>
+    <div class="agent r d3"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt=""><div class="ag-info"><div class="ag-name">Marcus Chen</div><div class="ag-title">Portfolio Advisory Lead</div><div class="ag-stats"><div><div class="ag-sn">$740M</div><div class="ag-sl">Sold</div></div><div><div class="ag-sn">12yr</div><div class="ag-sl">Experience</div></div></div></div></div>
+    <div class="agent r d4"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80" alt=""><div class="ag-info"><div class="ag-name">Elena Vasquez</div><div class="ag-title">Acquisitions Specialist</div><div class="ag-stats"><div><div class="ag-sn">$520M</div><div class="ag-sl">Sold</div></div><div><div class="ag-sn">9yr</div><div class="ag-sl">Experience</div></div></div></div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi r">
+  <div class="testi-hd">
+    <p class="eyebrow">Client Voices</p>
+    <h2 class="h2" style="margin-top:12px">What Our Clients <em>Say</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="tc r d1"><div class="tc-stars">★★★★★</div><p class="tc-text">Maison didn't just find us a home — they found us a life. Their understanding of what we truly wanted went far beyond anything we communicated. Absolutely extraordinary.</p><div class="tc-aut"><div class="tc-av"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&q=80" alt=""></div><div><div class="tc-name">Robert & Claire Ashford</div><div class="tc-role">Acquired in Tribeca · 2024</div></div></div></div>
+    <div class="tc r d2"><div class="tc-stars">★★★★★</div><p class="tc-text">The discretion, the access, the negotiation — everything was flawless. We achieved $4M above our target sale price. I would not trust anyone else with my most valuable asset.</p><div class="tc-aut"><div class="tc-av"><img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=100&q=80" alt=""></div><div><div class="tc-name">Alexandra Holt-Davies</div><div class="tc-role">Sold on Park Avenue · 2024</div></div></div></div>
+    <div class="tc r d3"><div class="tc-stars">★★★★★</div><p class="tc-text">Three properties across two continents, and Maison managed every detail as if they were their own. A white-glove standard that no one else comes close to matching.</p><div class="tc-aut"><div class="tc-av"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt=""></div><div><div class="tc-name">Henri Beaumont</div><div class="tc-role">Portfolio Client since 2018</div></div></div></div>
+  </div>
+</section>
+
+<!-- SEARCH / CTA -->
+<section class="cta r" id="contact">
+  <div class="cta-in">
+    <h2 class="h2" style="color:var(--ink)">Find Your <em style="-webkit-text-stroke:1px var(--rust)">Home</em></h2>
+    <p class="cta-sub">Search from over 1,200 curated luxury listings — or speak with an advisor to access our private, off-market collection.</p>
+    <div class="s-form">
+      <input class="sf" type="text" placeholder="Location, neighbourhood or address">
+      <select class="sf"><option value="">Property Type</option><option>Penthouse</option><option>Estate</option><option>Townhouse</option><option>Villa</option><option>Condo</option><option>Chalet</option></select>
+      <select class="sf"><option value="">Price Range</option><option>$1M – $3M</option><option>$3M – $7M</option><option>$7M – $15M</option><option>$15M – $30M</option><option>$30M+</option></select>
+      <button class="s-btn">Search</button>
+    </div>
+    <div class="s-tags">
+      <button class="stag">Manhattan</button>
+      <button class="stag">The Hamptons</button>
+      <button class="stag">Aspen</button>
+      <button class="stag">Miami Beach</button>
+      <button class="stag">Beverly Hills</button>
+      <button class="stag">Off-Market</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <a href="#" class="f-logo">MA<i>I</i>SON</a>
+      <p class="f-desc">New York's most trusted luxury real estate advisory firm. Representing extraordinary properties for extraordinary people since 2001.</p>
+      <div class="f-soc">
+        <a href="#" class="f-sc">in</a>
+        <a href="#" class="f-sc">ig</a>
+        <a href="#" class="f-sc">tw</a>
+        <a href="#" class="f-sc">yt</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h5>Properties</h5>
+      <a href="#">Manhattan</a><a href="#">The Hamptons</a><a href="#">Miami</a><a href="#">Aspen</a><a href="#">International</a><a href="#">Off-Market</a>
+    </div>
+    <div class="f-col">
+      <h5>Company</h5>
+      <a href="#">About Maison</a><a href="#">Our Advisors</a><a href="#">Careers</a><a href="#">Press & Media</a><a href="#">Partnerships</a>
+    </div>
+    <div class="f-col f-ct">
+      <h5>Contact</h5>
+      <p>432 Park Avenue, Suite 85<br>New York, NY 10022</p>
+      <a href="tel:+12125550199">+1 212 555 0199</a>
+      <a href="mailto:hello@maison.com" style="margin-top:8px;display:block">hello@maison.com</a>
+    </div>
+  </div>
+  <div class="f-bot">
+    <p class="f-copy">© 2026 Maison Real Estate. All rights reserved.</p>
+    <div class="f-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Accessibility</a></div>
+  </div>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('gone'),2400));
+
+// Cursor
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cur2.style.left=rx+'px';cur2.style.top=ry+'px';requestAnimationFrame(loop)})();
+
+// Nav scroll
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('s',scrollY>60));
+
+// Reveal
+document.querySelectorAll('.r,.rl,.rr').forEach(el=>{
+  new IntersectionObserver(([e])=>{if(e.isIntersecting)el.classList.add('on')},{threshold:.07}).observe(el)
+});
+
+// Property scroll drag + buttons
+const ps=document.getElementById('ps'),pf=document.getElementById('pf');
+let down=false,sx=0,sl=0;
+ps.addEventListener('mousedown',e=>{down=true;ps.style.cursor='grabbing';sx=e.pageX-ps.offsetLeft;sl=ps.scrollLeft});
+document.addEventListener('mouseup',()=>{down=false;ps.style.cursor='grab'});
+ps.addEventListener('mousemove',e=>{if(!down)return;e.preventDefault();ps.scrollLeft=sl-(e.pageX-ps.offsetLeft-sx)*1.5});
+ps.addEventListener('scroll',()=>{const m=ps.scrollWidth-ps.clientWidth;pf.style.width=(ps.scrollLeft/m*100)+'%'});
+document.getElementById('pb-next').onclick=()=>ps.scrollBy({left:420,behavior:'smooth'});
+document.getElementById('pb-prev').onclick=()=>ps.scrollBy({left:-420,behavior:'smooth'});
+
+// Search tags
+document.querySelectorAll('.stag').forEach(t=>t.addEventListener('click',function(){
+  document.querySelectorAll('.stag').forEach(x=>x.classList.remove('on'));
+  this.classList.add('on');
+}));
+
+// Number counter animation
+function countUp(el,end,suffix=''){
+  let start=0,dur=1800,step=end/dur*16;
+  const t=setInterval(()=>{
+    start+=step;
+    if(start>=end){el.textContent=end.toLocaleString()+suffix;clearInterval(t);return}
+    el.textContent=Math.floor(start).toLocaleString()+suffix;
+  },16);
+}
+new IntersectionObserver(([e])=>{
+  if(e.isIntersecting){
+    document.querySelectorAll('.fb-sn').forEach((el,i)=>{
+      const vals=[6.8,3400,24,99];const suffs=['B','+','','%'];
+      countUp(el,vals[i],suffs[i]);
+    });
+  }
+},{threshold:.3}).observe(document.querySelector('.fb-stats'));
+</script>
+</body>
+</html>
